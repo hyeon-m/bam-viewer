@@ -1,0 +1,31 @@
+{
+  "name": "bam-viewer",
+  "version": "1.5.0",
+  "description": "BAM alignment viewer with in-browser BGZF/BAI parsing, FLAG decoding, CIGAR visualization, MAPQ filtering, and a bundled IGV",
+  "extensions": [
+    "bam"
+  ],
+  "entry": "index.js",
+  "style": "style.css",
+  "data_source": {
+    "type": "docker",
+    "image": "biocontainers/samtools:v1.9-4-deb_cv1",
+    "row_count": "samtools view -c '{file}'",
+    "metadata": "samtools view -H '{file}'",
+    "rows": "samtools view '{file}' | sed -n '{start},{end}p'",
+    "col_headers": ["Read Name", "Flag", "Chr", "Pos", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "Sequence", "Quality"],
+    "meta_parse": "bam_style",
+    "allow_nonzero_exit": true,
+    "fallback": [
+      {
+        "type": "text",
+        "row_count": "samtools view -c '{file}'",
+        "metadata": "samtools view -H '{file}'",
+        "rows": "samtools view '{file}' | sed -n '{start},{end}p'",
+        "col_headers": ["Read Name", "Flag", "Chr", "Pos", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "Sequence", "Quality"],
+        "meta_parse": "bam_style",
+        "allow_nonzero_exit": true
+      }
+    ]
+  }
+}
